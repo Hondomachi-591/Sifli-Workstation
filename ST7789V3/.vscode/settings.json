@@ -1,0 +1,25 @@
+{
+    "clangd.arguments": [
+        // 1. 【必填】指示 Clangd 查找 compile_commands.json 的目录
+        // 请再次确认 build 文件夹的相对路径是否正确
+        "--compile-commands-dir=${workspaceFolder}/project/build_sf32lb52-nano_a128r16_hcpu",
+        
+        // 2. 【核心解决】指定交叉编译器路径（Windows 路径请使用正斜杠 / 代替反斜杠 \）
+        // 这里的路径是 arm-none-eabi-gcc 所在的 bin 目录，并用通配符 * 匹配所有相关工具
+        "--query-driver=C:/Users/12993/Desktop/test/SIFLI/tools/tools/arm-none-eabi-gcc/14.2.1/arm-none-eabi/bin/arm-none-eabi-*",
+        
+        // 【新增这一行】禁用 PCH 缓存存储
+        "--pch-storage=none",
+        // 【新增这一行】禁用 PCH 缓存存储
+        //"--pch-storage=none",
+        // 【新增这一行】禁用递归包含的解析错误
+        //"-Wno-pp-including-mainfile-in-preamble"
+    ],
+    
+    // 【建议添加】设置 Clangd 使用的编译器标准 (C99, C11, C++)
+    "clangd.fallbackFlags": [
+        //"-std=c99"
+        "-std=gnu11" // 或者 "-std=c99", 取决于你的 RT-Thread 项目配置
+    ]
+
+}
